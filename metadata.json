@@ -1,0 +1,6 @@
+{
+  "name": "EventEase - Event Management Platform",
+  "description": "A production-ready full-stack event management platform for discovering services, custom packages, photo gallery, client enquiries, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
