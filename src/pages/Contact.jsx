@@ -185,10 +185,10 @@ export const Contact = () => {
                   <div>
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Direct Phone</span>
                     <a
-                      href={`tel:${settings?.phone || '+15552345678'}`}
+                      href={`tel:${settings?.phone || '+91 8432302863'}`}
                       className="text-sm text-slate-200 hover:text-amber-400 transition-colors mt-0.5 block"
                     >
-                      {settings?.phone || '+1 (555) 234-5678'}
+                      {settings?.phone || '+91 8432302863'}
                     </a>
                   </div>
                 </div>
@@ -200,10 +200,10 @@ export const Contact = () => {
                   <div>
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">Email Inquiries</span>
                     <a
-                      href={`mailto:${settings?.email || 'hello@eventease.com'}`}
+                      href={`mailto:${settings?.email || 'vijaychalge@gmail.com'}`}
                       className="text-sm text-slate-200 hover:text-amber-400 transition-colors mt-0.5 block"
                     >
-                      {settings?.email || 'hello@eventease.com'}
+                      {settings?.email || 'vijaychalge@gmail.com'}
                     </a>
                   </div>
                 </div>

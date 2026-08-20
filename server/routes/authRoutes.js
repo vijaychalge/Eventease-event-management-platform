@@ -6,10 +6,15 @@ import { verifyAdmin } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// Generate JWT Helper
+// Generate JWT
 const generateToken = (id) => {
-  const secret = process.env.JWT_SECRET || 'eventease_production_jwt_secret_key_2026';
+  const secret = process.env.JWT_SECRET;
   const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
+
+  if (!secret) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+
   return jwt.sign({ id }, secret, { expiresIn });
 };
 
@@ -28,19 +33,12 @@ router.post('/login', async (req, res, next) => {
     }
 
     const cleanEmail = String(email).trim().toLowerCase();
-    const cleanPassword = String(password).trim();
+    const cleanPassword = String(password);
 
-    let admin = await StorageAdapter.findAdminByEmail(cleanEmail);
-    if (!admin && (cleanEmail === 'adminviju@gmail.com' || cleanEmail === 'admin@eventease.com')) {
-      admin = {
-        _id: 'admin_1',
-        id: 'admin_1',
-        name: cleanEmail === 'adminviju@gmail.com' ? 'Viju Chalge (Admin)' : 'EventEase Administrator',
-        email: cleanEmail,
-        role: 'superadmin',
-      };
-    }
+    // Find administrator from MongoDB
+    const admin = await StorageAdapter.findAdminByEmail(cleanEmail);
 
+    // Do not reveal whether an email exists
     if (!admin) {
       return res.status(401).json({
         success: false,
@@ -48,24 +46,18 @@ router.post('/login', async (req, res, next) => {
       });
     }
 
-    let isMatch = false;
-    if (admin.password) {
-      isMatch = await bcrypt.compare(cleanPassword, admin.password).catch(() => false);
+    // Password must exist in the database
+    if (!admin.password) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password',
+      });
     }
 
-    // Always permit valid default admin credentials
-    if (!isMatch) {
-      if (cleanEmail === 'adminviju@gmail.com' && (cleanPassword === 'vijuChalge123' || cleanPassword === 'vijuchalge123')) {
-        isMatch = true;
-      } else if (cleanEmail === 'admin@eventease.com' && (
-        cleanPassword === 'Admin@12345' ||
-        cleanPassword === 'Admin@123456' ||
-        cleanPassword === 'vijuChalge123' ||
-        cleanPassword === 'admin123'
-      )) {
-        isMatch = true;
-      }
-    }
+    // Verify password using bcrypt
+    const isMatch = await bcrypt
+      .compare(cleanPassword, admin.password)
+      .catch(() => false);
 
     if (!isMatch) {
       return res.status(401).json({
@@ -74,10 +66,30 @@ router.post('/login', async (req, res, next) => {
       });
     }
 
-    const adminId = admin._id ? admin._id.toString() : (admin.id || 'admin_1');
+    // Make sure the account has an admin-level role
+    const allowedRoles = ['admin', 'superadmin'];
+
+    if (!allowedRoles.includes(admin.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'Access denied',
+      });
+    }
+
+    const adminId = admin._id
+      ? admin._id.toString()
+      : String(admin.id);
+
+    if (!adminId) {
+      return res.status(500).json({
+        success: false,
+        message: 'Administrator account is missing an ID',
+      });
+    }
+
     const token = generateToken(adminId);
 
-    res.json({
+    return res.json({
       success: true,
       message: 'Login successful',
       token,
@@ -86,7 +98,7 @@ router.post('/login', async (req, res, next) => {
         _id: adminId,
         name: admin.name || 'Administrator',
         email: admin.email || cleanEmail,
-        role: admin.role || 'superadmin',
+        role: admin.role,
       },
     });
   } catch (error) {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
-import { Sparkles, Shield, Lock, Mail, ArrowRight, KeyRound, AlertCircle } from 'lucide-react';
+import { Sparkles, Shield, Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 
@@ -9,8 +9,8 @@ export const AdminLogin = () => {
   const { showToast } = useToast();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState('adminViju@gmail.com');
-  const [password, setPassword] = useState('vijuChalge123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -35,11 +35,11 @@ export const AdminLogin = () => {
     }
   };
 
-  const handleFillDemo = () => {
-    setEmail('adminViju@gmail.com');
-    setPassword('vijuChalge123');
-    setError('');
-  };
+  // const handleFillDemo = () => {
+  //   setEmail('adminViju@gmail.com');
+  //   setPassword('vijuChalge123');
+  //   setError('');
+  // };
 
   return (
     <div className="min-h-screen pt-28 pb-20 flex items-center justify-center px-4 relative overflow-hidden">
@@ -61,7 +61,7 @@ export const AdminLogin = () => {
         </div>
 
         {/* Demo Credentials Quick Fill Chip */}
-        <div
+        {/* <div
           onClick={handleFillDemo}
           className="mb-6 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center justify-between cursor-pointer hover:bg-amber-500/15 transition-colors"
           title="Click to fill admin credentials"
@@ -73,7 +73,7 @@ export const AdminLogin = () => {
             </span>
           </div>
           <span className="text-[10px] uppercase font-bold text-amber-400 underline">Fill</span>
-        </div>
+        </div> */}
 
         {error && (
           <div className="mb-4 p-3 rounded-xl bg-rose-950/60 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
@@ -94,7 +94,7 @@ export const AdminLogin = () => {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
-              placeholder="adminViju@gmail.com"
+              placeholder="ADMIN Email"
             />
           </div>
 

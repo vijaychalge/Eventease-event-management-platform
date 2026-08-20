@@ -24,7 +24,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;;
 
 async function startServer() {
   // Connect Database
@@ -93,7 +93,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, 'localhost', () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`✨ EventEase Server running on http://localhost:${PORT}`);
     console.log(`🌐 Mode: ${process.env.NODE_ENV || 'development'}`);
     console.log(`📦 Database: ${isMongoConnected() ? 'MongoDB Atlas' : 'In-Memory Store (Ready)'}`);

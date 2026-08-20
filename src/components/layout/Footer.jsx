@@ -7,14 +7,14 @@ export const Footer = () => {
   const [settings, setSettings] = useState({
     siteName: 'EventEase',
     tagline: 'Your Event. Our Expertise. Perfectly Planned.',
-    phone: '+1 (555) 234-5678',
-    email: 'hello@eventease.com',
+    phone: '+91 8432302863',
+    email: 'vijaychalge@gmail.com',
     address: '742 Evergreen Terrace, Suite 400, New York, NY 10001',
-    facebook: 'https://facebook.com',
-    instagram: 'https://instagram.com',
-    youtube: 'https://youtube.com',
-    linkedin: 'https://linkedin.com',
-    twitter: 'https://twitter.com',
+    // facebook: 'https://facebook.com',
+    // instagram: 'https://instagram.com',
+    // youtube: 'https://youtube.com',
+    // linkedin: 'https://linkedin.com',
+    // twitter: 'https://twitter.com',
   });
 
   useEffect(() => {
@@ -63,13 +63,13 @@ export const Footer = () => {
             </p>
 
             {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-2">
+            {/* <div className="flex items-center gap-3 pt-2">
               {settings.instagram && (
                 <a
                   href={settings.instagram}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Instagram"
+                  aria-label="Instagram" 
                   className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-amber-400 hover:border-amber-500/40 transition-all"
                 >
                   <Instagram className="w-4 h-4" />
@@ -119,7 +119,7 @@ export const Footer = () => {
                   <Twitter className="w-4 h-4" />
                 </a>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Col 3: Navigation */}

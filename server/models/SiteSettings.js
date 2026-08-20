@@ -16,11 +16,11 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     phone: {
       type: String,
-      default: '+1 (555) 234-5678',
+      default: '+91 8432302863',
     },
     email: {
       type: String,
-      default: 'hello@eventease.com',
+      default: 'vijaychalge@gmail.com',
     },
     address: {
       type: String,
